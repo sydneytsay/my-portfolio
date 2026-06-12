@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nav-width: 220px;
+  --mobile-header-height: 60px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #f8f7f4;
+  --color-foreground: #111111;
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: #f8f7f4;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f8f7f4;
+  color: #2a2a2a;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grain overlay — fixed so it doesn't scroll with content */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+
+/* Focus styles for WCAG compliance */
+:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 4px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+/* Hide scrollbar on image carousel */
+.carousel-scroll::-webkit-scrollbar {
+  display: none;
+}
+::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #cccccc;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #999999;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeUpIn {
+  from { opacity: 0; transform: translateY(52px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.2); }
+  65%  { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Scroll-driven exit fade — fires as element leaves the top of the viewport */
+@supports (animation-timeline: view()) {
+  .scroll-exit {
+    animation: scrollExit linear;
+    animation-timeline: view();
+    animation-range: exit 0% exit 55%;
+  }
+}
+
+@keyframes scrollExit {
+  to { opacity: 0.06; }
+}
+
+/* Portfolio thumbnail patterns — all grayscale */
+.thumb-1 {
+  /* Diagonal hatching — Branding */
+  background:
+    repeating-linear-gradient(
+      -55deg,
+      transparent 0px,
+      transparent 7px,
+      rgba(0, 0, 0, 0.045) 7px,
+      rgba(0, 0, 0, 0.045) 8px
+    ),
+    #eeeeee;
+}
+
+.thumb-2 {
+  /* Soft gradient planes — UI/UX */
+  background: linear-gradient(
+    158deg,
+    #fafafa 0%,
+    #ebebeb 30%,
+    #d8d8d8 60%,
+    #f2f2f2 100%
+  );
+}
+
+.thumb-3 {
+  /* Blueprint grid — Editorial */
+  background-color: #f6f6f6;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+}
+
+.thumb-4 {
+  /* Dramatic gradient — Motion */
+  background: linear-gradient(
+    130deg,
+    #090909 0%,
+    #1e1e1e 18%,
+    #ffffff 36%,
+    #686868 54%,
+    #a8a8a8 72%,
+    #e2e2e2 100%
+  );
+}
+
+.thumb-5 {
+  /* Radial geometry — Illustration */
+  background:
+    radial-gradient(ellipse at 22% 78%, rgba(100,100,100,0.5) 0%, transparent 48%),
+    radial-gradient(ellipse at 78% 22%, rgba(140,140,140,0.4) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 50%, #d4d4d4 0%, transparent 65%),
+    #f0f0f0;
 }
